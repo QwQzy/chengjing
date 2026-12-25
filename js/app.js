@@ -262,7 +262,7 @@
 
     // 默认动态光影场景
     el.photoLayer.classList.remove('visible');
-    sceneRenderer.setPaused(false);
+    syncScenePause();
     el.sceneLabel.textContent = scene.name;
     el.sceneCredit.textContent = `${scene.name} · ${scene.subtitle}`;
     renderSceneGrid();
@@ -644,20 +644,33 @@
       el.btnShortcutDelete.classList.add('hidden');
     }
     el.shortcutModal.classList.remove('hidden');
+    syncScenePause();
     setTimeout(() => el.shortcutTitle.focus(), 40);
   }
 
   function closeShortcutModal() {
     el.shortcutModal.classList.add('hidden');
+    syncScenePause();
   }
 
   /* ==================== 抽屉与设置面板 ==================== */
+  function syncScenePause() {
+    const isPhotoWallpaper = state.wallpaperMode !== 'scene';
+    const isOverlayOpen =
+      !el.drawerBackdrop.classList.contains('hidden') ||
+      !el.shortcutModal.classList.contains('hidden');
+    // 在壁纸抽屉中时保留背景动效方便实时预览，其余抽屉/弹窗自动暂停动态 Canvas 以释放 GPU
+    const isPreviewingWallpaper = !el.wallpaperDrawer.classList.contains('hidden');
+    sceneRenderer.setPaused(isPhotoWallpaper || (isOverlayOpen && !isPreviewingWallpaper));
+  }
+
   function openDrawer(drawerEl) {
     el.wallpaperDrawer.classList.add('hidden');
     el.settingsDrawer.classList.add('hidden');
     el.leaderboardDrawer.classList.add('hidden');
     drawerEl.classList.remove('hidden');
     el.drawerBackdrop.classList.remove('hidden');
+    syncScenePause();
   }
 
   function closeAllDrawers() {
@@ -665,6 +678,7 @@
     el.settingsDrawer.classList.add('hidden');
     el.leaderboardDrawer.classList.add('hidden');
     el.drawerBackdrop.classList.add('hidden');
+    syncScenePause();
   }
 
   function renderSettingsLists() {

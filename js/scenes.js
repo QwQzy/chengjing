@@ -123,7 +123,7 @@
   ];
 
   function createSceneRenderer(canvas) {
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false });
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -133,32 +133,43 @@
     let rafId = null;
     let time = 0;
     let lastTs = 0;
+    let lastDrawTs = 0;
+    let cachedSkyGrad = null;
+    const FRAME_INTERVAL = 1000 / 24; // 舒缓自然光影 24fps 即可丝滑且极大降低 GPU 占用
 
     // 预生成星辰坐标，避免闪烁跳动
-    const stars = Array.from({ length: 95 }, (_, i) => ({
+    const stars = Array.from({ length: 80 }, (_, i) => ({
       x: ((i * 73.17) % 100) / 100,
       y: ((i * 39.41) % 58) / 100,
       r: 0.5 + (i % 4) * 0.38,
       phase: i * 0.7
     }));
 
+    function rebuildSkyGrad() {
+      if (!height) return;
+      const grad = ctx.createLinearGradient(0, 0, 0, height);
+      const stops = currentScene.sky;
+      stops.forEach((color, idx) => {
+        grad.addColorStop(idx / (stops.length - 1), color);
+      });
+      cachedSkyGrad = grad;
+    }
+
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // 柔和氛围背景无需 2x 超采样，锁定 1x 像素填充量直接减少 75%
+      dpr = 1;
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rebuildSkyGrad();
       drawFrame();
     }
 
-    function drawSky(scene) {
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      const stops = scene.sky;
-      stops.forEach((color, idx) => {
-        grad.addColorStop(idx / (stops.length - 1), color);
-      });
-      ctx.fillStyle = grad;
+    function drawSky() {
+      if (!cachedSkyGrad) rebuildSkyGrad();
+      ctx.fillStyle = cachedSkyGrad;
       ctx.fillRect(0, 0, width, height);
     }
 
@@ -272,22 +283,31 @@
     }
 
     function tick(ts) {
-      if (!lastTs) lastTs = ts;
-      const dt = Math.min((ts - lastTs) / 1000, 0.1);
-      lastTs = ts;
+      if (!motionEnabled || paused) {
+        rafId = null;
+        return;
+      }
 
-      if (motionEnabled && !paused) {
+      if (!lastTs) {
+        lastTs = ts;
+        lastDrawTs = ts;
+      }
+
+      if (ts - lastDrawTs >= FRAME_INTERVAL) {
+        const dt = Math.min((ts - lastTs) / 1000, 0.15);
+        lastTs = ts;
+        lastDrawTs = ts;
         time += dt;
         drawFrame();
-        rafId = requestAnimationFrame(tick);
-      } else {
-        rafId = null;
       }
+
+      rafId = requestAnimationFrame(tick);
     }
 
     function start() {
       if (rafId) return;
       lastTs = 0;
+      lastDrawTs = 0;
       if (motionEnabled && !paused) {
         rafId = requestAnimationFrame(tick);
       } else {
@@ -308,6 +328,7 @@
       document.documentElement.style.setProperty('--accent', found.accent);
       document.documentElement.style.setProperty('--accent-soft', found.accentSoft);
       document.documentElement.style.setProperty('--accent-glow', found.accentGlow);
+      rebuildSkyGrad();
       drawFrame();
       return found;
     }

@@ -24,6 +24,11 @@
 - **禅意纯享与灵感便签**：
   - 按 `Z` 进入禅意纯享模式，隐藏一切交互元素，只留时间与光影；
   - 按 `M` 呼出灵感便签草稿箱，支持一键把长提示词填入上方 AI 指令栏。
+- **模型排行榜（伯克利 LMArena 直览 + 权威榜单导航）**：
+  - 点击右上角「模型榜」或按 `L` 键呼出侧边抽屉，直接查看 **UC Berkeley · LMArena** 综合对话、代码开发、Agent 任务、视觉多模态、文生图五大榜单排名，支持关键词搜索与「仅开源」筛选；
+  - 点击榜单中对应厂商的模型，可一键将顶部指令栏切换到该厂商入口直接体验；
+  - 配合内置 GitHub Actions（`.github/workflows/sync-leaderboard.yml`）每天定时从官方 HuggingFace 数据集自动同步最新榜单，无需手动维护；
+  - 下方聚合 Artificial Analysis、SWE-bench、LiveBench、OpenRouter Rankings、HuggingFace Open LLM、SuperCLUE、Scale SEAL、Aider Polyglot 等 8 个权威模型榜单快捷跳转。
 - **零追踪 & 一键备份**：无任何后端、无广告、无埋点统计；快捷坞、历史记录与所有偏好均保存在浏览器本地，支持 JSON 一键导出/导入迁移。
 
 ## 键盘快捷键
@@ -36,6 +41,7 @@
 | `Shift + Enter` | **多模型同问**：同时发送到所有勾选的 AI |
 | `/别名 + 空格 + 问题` | 单次指定模型提问（例如 `/p 量子计算最新进展`） |
 | `Alt + W` | 切换下一幅自然光影场景 |
+| `L` | 打开 / 收起 AI 模型排行榜抽屉 |
 | `Z` | 开启 / 退出禅意纯享模式 |
 | `M` | 打开 / 收起灵感便签草稿箱 |
 | `Esc` | 关闭当前浮层、抽屉或退出禅意模式 |
@@ -72,14 +78,22 @@
 
 ```text
 .
-├── index.html          # 页面主结构
+├── .github/workflows/
+│   └── sync-leaderboard.yml  # 每日定时同步伯克利 LMArena 榜单的 GitHub Action
+├── data/
+│   └── leaderboard.json      # 自动同步的最新 LMArena 排行榜 JSON 数据
+├── scripts/
+│   └── sync_leaderboard.py   # 零依赖 Python 同步脚本（直连官方数据集）
+├── index.html                # 页面主结构
 ├── styles/
-│   └── main.css        # 玻璃拟态视觉样式、时钟排版与响应式布局
+│   └── main.css              # 玻璃拟态视觉样式、时钟排版与响应式布局
 ├── js/
-│   ├── store.js        # localStorage 配置管理与 IndexedDB 本地壁纸持久化
-│   ├── scenes.js       # 6 套离线 Canvas 2D 自然光影动态壁纸引擎
-│   ├── engines.js      # AI 聚合入口与快捷 Prompt 模板定义
-│   └── app.js          # 指令路由、多模型同问、快捷坞与快捷键交互
+│   ├── store.js              # localStorage 配置管理与 IndexedDB 本地壁纸持久化
+│   ├── scenes.js             # 6 套离线 Canvas 2D 自然光影动态壁纸引擎
+│   ├── engines.js            # AI 聚合入口与快捷 Prompt 模板定义
+│   ├── leaderboard-data.js   # 本地打开时的内置榜单快照（同步脚本自动生成）
+│   ├── leaderboard.js        # 伯克利 LMArena 榜单展示与其他权威榜单导航
+│   └── app.js                # 指令路由、多模型同问、快捷坞与快捷键交互
 ├── LICENSE             # MIT 开源许可证
 └── README.md
 ```

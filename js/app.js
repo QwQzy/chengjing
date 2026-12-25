@@ -44,6 +44,7 @@
     btnShortcutCancel: document.getElementById('btn-shortcut-cancel'),
     btnShortcutCancel2: document.getElementById('btn-shortcut-cancel-2'),
 
+    btnLeaderboard: document.getElementById('btn-leaderboard'),
     btnSceneNext: document.getElementById('btn-scene-next'),
     btnZen: document.getElementById('btn-zen'),
     zenExitPill: document.getElementById('zen-exit-pill'),
@@ -52,6 +53,7 @@
     drawerBackdrop: document.getElementById('drawer-backdrop'),
     wallpaperDrawer: document.getElementById('wallpaper-drawer'),
     settingsDrawer: document.getElementById('settings-drawer'),
+    leaderboardDrawer: document.getElementById('leaderboard-drawer'),
 
     sceneGrid: document.getElementById('scene-grid'),
     wallpaperFileInput: document.getElementById('wallpaper-file-input'),
@@ -88,6 +90,21 @@
   };
 
   const sceneRenderer = SceneCatalog.createSceneRenderer(el.canvas);
+  const leaderboard = window.LeaderboardModule
+    ? window.LeaderboardModule.initLeaderboard({
+        onSelectEngine: (engineId) => {
+          if (!state.enabledEngines.includes(engineId)) {
+            state.enabledEngines.push(engineId);
+            persist();
+          }
+          setActiveEngine(engineId, true);
+          closeAllDrawers();
+          el.commandInput.focus();
+        },
+        onToast: showToast,
+        getOpenInNewTab: () => state.openInNewTab
+      })
+    : null;
 
   /* ==================== 工具函数 ==================== */
   function showToast(message, duration = 2600) {
@@ -638,6 +655,7 @@
   function openDrawer(drawerEl) {
     el.wallpaperDrawer.classList.add('hidden');
     el.settingsDrawer.classList.add('hidden');
+    el.leaderboardDrawer.classList.add('hidden');
     drawerEl.classList.remove('hidden');
     el.drawerBackdrop.classList.remove('hidden');
   }
@@ -645,6 +663,7 @@
   function closeAllDrawers() {
     el.wallpaperDrawer.classList.add('hidden');
     el.settingsDrawer.classList.add('hidden');
+    el.leaderboardDrawer.classList.add('hidden');
     el.drawerBackdrop.classList.add('hidden');
   }
 
@@ -866,6 +885,10 @@
     });
 
     // 顶栏按钮与抽屉
+    el.btnLeaderboard.addEventListener('click', () => {
+      openDrawer(el.leaderboardDrawer);
+      if (leaderboard) leaderboard.onOpen();
+    });
     el.btnSceneNext.addEventListener('click', cycleNextScene);
     el.btnZen.addEventListener('click', () => setZenMode(true));
     el.zenExitPill.addEventListener('click', () => setZenMode(false));
@@ -979,6 +1002,7 @@
     el.toggleNewtab.addEventListener('change', (e) => {
       state.openInNewTab = e.target.checked;
       renderDock();
+      if (leaderboard) leaderboard.refreshExternalLinks();
       persist();
     });
 
@@ -1134,6 +1158,19 @@
         e.preventDefault();
         if (isZenMode) setZenMode(false);
         toggleMemo();
+        return;
+      }
+
+      if (e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        if (isZenMode) setZenMode(false);
+        const isOpen = !el.leaderboardDrawer.classList.contains('hidden');
+        if (isOpen) {
+          closeAllDrawers();
+        } else {
+          openDrawer(el.leaderboardDrawer);
+          if (leaderboard) leaderboard.onOpen();
+        }
       }
     });
   }

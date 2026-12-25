@@ -1,0 +1,37 @@
+name: Sync LMArena Leaderboard
+
+on:
+  schedule:
+    # 每天 UTC 04:30（北京时间 12:30）自动同步一次
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest UC Berkeley LMArena leaderboard
+        run: python3 scripts/sync_leaderboard.py
+
+      - name: Commit & push if changed
+        run: |
+          if git diff --quiet data/leaderboard.json js/leaderboard-data.js; then
+            echo "No leaderboard changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/leaderboard.json js/leaderboard-data.js
+          git commit -m "chore(data): sync UC Berkeley LMArena leaderboard ($(date -u +%Y-%m-%d))"
+          git push

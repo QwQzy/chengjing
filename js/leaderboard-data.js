@@ -4,7 +4,7 @@ window.__LMARENA_SNAPSHOT__ = {
   "source_url": "https://lmarena.ai/leaderboard",
   "dataset": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "publish_date": "2026-12-24",
-  "synced_at": "2026-12-25T07:52:39Z",
+  "synced_at": "2026-12-26T11:13:24Z",
   "categories": {
     "text": {
       "key": "text",

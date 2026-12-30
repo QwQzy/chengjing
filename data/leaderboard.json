@@ -2,8 +2,8 @@
   "source": "UC Berkeley · LMArena (Chatbot Arena)",
   "source_url": "https://lmarena.ai/leaderboard",
   "dataset": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-  "publish_date": "2026-12-28",
-  "synced_at": "2026-12-29T12:57:28Z",
+  "publish_date": "2026-12-29",
+  "synced_at": "2026-12-30T12:09:52Z",
   "categories": {
     "text": {
       "key": "text",
@@ -219,7 +219,7 @@
       "label": "代码开发",
       "metric": "Elo",
       "metric_type": "elo",
-      "publish_date": "2026-12-28",
+      "publish_date": "2026-12-29",
       "models": [
         {
           "rank": 1,
@@ -227,139 +227,139 @@
           "org": "OpenAI",
           "license": "Proprietary",
           "open": false,
-          "score": 1936,
+          "score": 1933,
           "ci": 18,
-          "votes": 2265
+          "votes": 2279
         },
         {
           "rank": 2,
+          "name": "Claude Opus 5.6 (Max)",
+          "org": "Anthropic",
+          "license": "Proprietary",
+          "open": false,
+          "score": 1914,
+          "ci": 20,
+          "votes": 1844
+        },
+        {
+          "rank": 3,
           "name": "Claude Opus 5.6 (High)",
           "org": "Anthropic",
           "license": "Proprietary",
           "open": false,
-          "score": 1861,
+          "score": 1862,
           "ci": 17,
-          "votes": 2070
+          "votes": 2170
         },
         {
-          "rank": 3,
+          "rank": 4,
           "name": "Claude Opus 5.5 (Max)",
           "org": "Anthropic",
           "license": "Proprietary",
           "open": false,
           "score": 1821,
           "ci": 9,
-          "votes": 7073
+          "votes": 7148
         },
         {
-          "rank": 4,
+          "rank": 5,
           "name": "Claude Fable 5.2 (xHigh)",
           "org": "Anthropic",
           "license": "Proprietary",
           "open": false,
           "score": 1816,
           "ci": 11,
-          "votes": 4026
+          "votes": 4090
         },
         {
-          "rank": 5,
+          "rank": 6,
           "name": "GPT-6.2 Astra (Max)",
           "org": "OpenAI",
           "license": "Proprietary",
           "open": false,
           "score": 1778,
           "ci": 10,
-          "votes": 4558
+          "votes": 4575
         },
         {
-          "rank": 6,
+          "rank": 7,
           "name": "Kimi K3.2 Flash (Max)",
           "org": "Moonshot",
           "license": "Proprietary",
           "open": false,
-          "score": 1773,
+          "score": 1772,
           "ci": 13,
-          "votes": 3204
+          "votes": 3545
         },
         {
-          "rank": 7,
+          "rank": 8,
           "name": "Claude Sonnet 5.5 (xHigh)",
           "org": "Anthropic",
           "license": "Proprietary",
           "open": false,
-          "score": 1770,
+          "score": 1769,
           "ci": 8,
-          "votes": 9210
+          "votes": 9305
         },
         {
-          "rank": 8,
+          "rank": 9,
           "name": "GPT-6 Astra (Max)",
           "org": "OpenAI",
           "license": "Proprietary",
           "open": false,
           "score": 1766,
           "ci": 7,
-          "votes": 11313
+          "votes": 11328
         },
         {
-          "rank": 9,
+          "rank": 10,
           "name": "Gemini 4 Neon (xHigh)",
           "org": "Google",
           "license": "Proprietary",
           "open": false,
-          "score": 1761,
+          "score": 1760,
           "ci": 9,
-          "votes": 5562
+          "votes": 5624
         },
         {
-          "rank": 10,
+          "rank": 11,
           "name": "Gemini 4 Carbon (High)",
           "org": "Google",
           "license": "Proprietary",
           "open": false,
-          "score": 1759,
+          "score": 1758,
           "ci": 9,
-          "votes": 5910
+          "votes": 6001
         },
         {
-          "rank": 11,
+          "rank": 12,
           "name": "GPT-6.2 Sol (Max)",
           "org": "OpenAI",
           "license": "Proprietary",
           "open": false,
           "score": 1756,
           "ci": 10,
-          "votes": 4577
+          "votes": 4585
         },
         {
-          "rank": 12,
+          "rank": 13,
           "name": "Gemini Helium (xHigh)",
           "org": "Google",
           "license": "Proprietary",
           "open": false,
-          "score": 1755,
+          "score": 1754,
           "ci": 14,
-          "votes": 3092
+          "votes": 3089
         },
         {
-          "rank": 13,
+          "rank": 14,
           "name": "GPT-6.1 Sol (Max)",
           "org": "OpenAI",
           "license": "Proprietary",
           "open": false,
           "score": 1750,
           "ci": 8,
-          "votes": 8703
-        },
-        {
-          "rank": 14,
-          "name": "Claude Fable 5.1 (Max)",
-          "org": "Anthropic",
-          "license": "Proprietary",
-          "open": false,
-          "score": 1741,
-          "ci": 7,
-          "votes": 12741
+          "votes": 8788
         },
         {
           "rank": 15,
@@ -367,9 +367,9 @@
           "org": "Microsoft-Ai",
           "license": "Proprietary",
           "open": false,
-          "score": 1740,
+          "score": 1742,
           "ci": 17,
-          "votes": 1477
+          "votes": 1562
         }
       ]
     },

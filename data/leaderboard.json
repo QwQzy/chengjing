@@ -3,7 +3,7 @@
   "source_url": "https://lmarena.ai/leaderboard",
   "dataset": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "publish_date": "2026-12-29",
-  "synced_at": "2026-12-30T12:09:52Z",
+  "synced_at": "2026-12-31T12:39:00Z",
   "categories": {
     "text": {
       "key": "text",
@@ -696,7 +696,7 @@
       "label": "文生图",
       "metric": "Elo",
       "metric_type": "elo",
-      "publish_date": "2026-12-16",
+      "publish_date": "2026-12-29",
       "models": [
         {
           "rank": 1,
@@ -704,9 +704,9 @@
           "org": "OpenAI",
           "license": "Proprietary",
           "open": false,
-          "score": 1428,
+          "score": 1429,
           "ci": 4,
-          "votes": 106442
+          "votes": 115230
         },
         {
           "rank": 2,
@@ -714,9 +714,9 @@
           "org": "OpenAI",
           "license": "Proprietary",
           "open": false,
-          "score": 1415,
-          "ci": 6,
-          "votes": 27810
+          "score": 1416,
+          "ci": 7,
+          "votes": 30255
         },
         {
           "rank": 3,
@@ -726,7 +726,7 @@
           "open": false,
           "score": 1399,
           "ci": 4,
-          "votes": 105176
+          "votes": 113898
         },
         {
           "rank": 4,
@@ -736,27 +736,27 @@
           "open": false,
           "score": 1380,
           "ci": 4,
-          "votes": 124549
+          "votes": 125731
         },
         {
           "rank": 5,
-          "name": "MAI-Image-2.7",
-          "org": "Microsoft-Ai",
-          "license": "Proprietary",
-          "open": false,
-          "score": 1378,
-          "ci": 9,
-          "votes": 6846
-        },
-        {
-          "rank": 6,
           "name": "GPT-Image-2.6 Flare (Medium)",
           "org": "OpenAI",
           "license": "Proprietary",
           "open": false,
           "score": 1376,
           "ci": 6,
-          "votes": 27625
+          "votes": 30100
+        },
+        {
+          "rank": 6,
+          "name": "MAI-Image-2.7",
+          "org": "Microsoft-Ai",
+          "license": "Proprietary",
+          "open": false,
+          "score": 1374,
+          "ci": 9,
+          "votes": 8576
         },
         {
           "rank": 7,
@@ -764,89 +764,89 @@
           "org": "Meta",
           "license": "Proprietary",
           "open": false,
-          "score": 1368,
-          "ci": 8,
-          "votes": 7059
+          "score": 1365,
+          "ci": 9,
+          "votes": 11099
         },
         {
           "rank": 8,
+          "name": "Qwen-Image-3.5",
+          "org": "Alibaba",
+          "license": "Proprietary",
+          "open": false,
+          "score": 1338,
+          "ci": 16,
+          "votes": 3003
+        },
+        {
+          "rank": 9,
           "name": "Gemini Nano Banana 3",
           "org": "Google",
           "license": "Proprietary",
           "open": false,
-          "score": 1341,
+          "score": 1338,
           "ci": 9,
-          "votes": 9072
+          "votes": 15426
         },
         {
-          "rank": 9,
+          "rank": 10,
           "name": "MAI-Image-2.6",
           "org": "Microsoft-Ai",
           "license": "Proprietary",
           "open": false,
           "score": 1329,
           "ci": 5,
-          "votes": 43415
+          "votes": 43306
         },
         {
-          "rank": 10,
+          "rank": 11,
           "name": "Grok Imagine Image 2.0",
           "org": "xAI",
           "license": "Proprietary",
           "open": false,
-          "score": 1318,
+          "score": 1317,
           "ci": 7,
-          "votes": 9871
+          "votes": 9866
         },
         {
-          "rank": 11,
+          "rank": 12,
           "name": "Gemini Nano Banana 2.1",
           "org": "Google",
           "license": "Proprietary",
           "open": false,
-          "score": 1303,
+          "score": 1302,
           "ci": 4,
-          "votes": 79986
+          "votes": 103774
         },
         {
-          "rank": 12,
+          "rank": 13,
           "name": "Reve 2.1",
           "org": "Reve",
           "license": "Proprietary",
           "open": false,
-          "score": 1302,
+          "score": 1301,
           "ci": 8,
           "votes": 7902
         },
         {
-          "rank": 13,
+          "rank": 14,
           "name": "Seedream 5.5",
           "org": "ByteDance",
           "license": "Proprietary",
           "open": false,
-          "score": 1294,
+          "score": 1293,
           "ci": 7,
-          "votes": 19252
+          "votes": 25242
         },
         {
-          "rank": 14,
+          "rank": 15,
           "name": "Grok Imagine Image 2.0 (20260801)",
           "org": "xAI",
           "license": "Proprietary",
           "open": false,
-          "score": 1288,
-          "ci": 4,
-          "votes": 58658
-        },
-        {
-          "rank": 15,
-          "name": "Reve 2.0",
-          "org": "Reve",
-          "license": "Proprietary",
-          "open": false,
-          "score": 1268,
-          "ci": 6,
-          "votes": 15238
+          "score": 1289,
+          "ci": 5,
+          "votes": 64684
         }
       ]
     }
